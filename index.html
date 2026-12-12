@@ -8,31 +8,31 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0f14;
-      --bg-soft: #121821;
-      --card: #161d28;
-      --text: #e6edf3;
-      --muted: #8b98a9;
-      --faint: #5c6a7a;
-      --accent: #2dd4bf;
-      --accent-soft: rgba(45, 212, 191, 0.12);
-      --border: #232d3a;
+      --bg: #111526;
+      --bg-soft: #171d33;
+      --card: #1b223b;
+      --text: #edf1ff;
+      --muted: #b1bbd7;
+      --faint: #96a4c7;
+      --accent: #aab8ff;
+      --accent-soft: rgba(170, 184, 255, .13);
+      --border: #34405e;
       --maxw: 900px;
       --mono: "JetBrains Mono", monospace;
       --sans: "Inter", system-ui, sans-serif;
-      --radius: 10px;
+      --radius: 12px;
     }
 
     body.light {
-      --bg: #ffffff;
-      --bg-soft: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --faint: #94a3b8;
-      --accent: #0f766e;
-      --accent-soft: #ccfbf1;
-      --border: #e2e8f0;
+      --bg: #f5f7ff;
+      --bg-soft: #edf0fc;
+      --card: #fff;
+      --text: #182345;
+      --muted: #475576;
+      --faint: #566589;
+      --accent: #3d4aaa;
+      --accent-soft: #e8ecff;
+      --border: #d7dff1;
     }
 
     * { box-sizing: border-box; }
@@ -72,6 +72,14 @@
       font-family: var(--mono);
     }
     .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+    .nav .pdf-download {
+      border: 1px solid var(--accent); background: var(--accent); color: var(--bg);
+      border-radius: 999px; padding: 6px 12px; font-size: 12px;
+      font-family: var(--mono); font-weight: 700; white-space: nowrap;
+    }
+    .nav .pdf-download:hover { background: var(--accent-soft); color: var(--accent); }
+    .nav .pdf-download:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
     header { padding: 64px 0 40px; }
     .eyebrow {
@@ -234,18 +242,221 @@
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
     }
 
+    @media (max-width: 720px) {
+      .nav { gap: 12px; }
+      .nav > a:not(.pdf-download) { display: none; }
+    }
+
     @media (max-width: 640px) {
-      .nav a:not(.theme-toggle) { display: none; }
       .edu { grid-template-columns: 1fr; gap: 4px; }
       header { padding: 44px 0 28px; }
       .job-head { flex-direction: column; }
       .job-date { padding-top: 0; }
     }
 
+    .hero-projects, .hero-results { display: none; }
+
+    @media screen {
+      html { scroll-padding-top: 68px; }
+      a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+      header { background: radial-gradient(ellipse at 82% 0%, var(--accent-soft), transparent 64%); }
+      h1 { font-size: clamp(34px, 6vw, 58px); letter-spacing: -.042em; }
+      .hero-projects {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 18px;
+        max-width: 680px;
+        margin: 0 0 22px;
+        padding: 0;
+        list-style: none;
+      }
+      .hero-projects li {
+        display: grid;
+        align-content: start;
+        gap: 2px;
+        padding-inline-start: 12px;
+        border-inline-start: 2px solid var(--border);
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .hero-projects a { justify-self: start; color: var(--accent); font-size: 14px; font-weight: 700; }
+      .hero-results {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        max-width: 555px;
+        margin: 0 0 22px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: var(--border);
+      }
+      .hero-results > div {
+        display: grid;
+        align-content: start;
+        gap: 3px;
+        padding: 11px 15px;
+        background: var(--card);
+      }
+      .hero-results dt { color: var(--muted); font-size: 12px; line-height: 1.4; }
+      .hero-results dd {
+        grid-row: 1;
+        margin: 0;
+        color: var(--accent);
+        font-size: clamp(18px, 3.4vw, 23px);
+        font-weight: 750;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.18;
+        letter-spacing: -.025em;
+      }
+
+      .contacts { gap: 8px 16px; }
+      .contacts .sep { display: none; }
+
+      .skills-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+      .projects-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+      .project-top { flex-wrap: wrap; gap: 6px 12px; }
+      .project-type {
+        padding: 3px 8px;
+        border-radius: 6px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        text-transform: none;
+        letter-spacing: 0;
+      }
+      .project-card:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); }
+      #ai-assistant { border-top: 2px solid var(--accent); }
+      .project-stack { border-top-style: solid; }
+    }
+
+    @media screen and (max-width: 640px) {
+      .wrap { padding-inline: 18px; }
+      .contacts { gap: 7px 13px; overflow-wrap: anywhere; }
+      .hero-projects { grid-template-columns: 1fr; }
+      .hero-results > div { padding: 9px 10px; }
+      .project-card { padding: 17px; }
+    }
+
+    @page {
+      size: A4;
+      margin: 13mm 16mm 14mm;
+
+      @top-left {
+        content: "Сергей Бендрышев";
+        color: #536781;
+        font: 8pt Arial, sans-serif;
+      }
+
+      @bottom-left {
+        content: "github.com/BenSerg";
+        color: #536781;
+        font: 8pt Arial, sans-serif;
+      }
+
+      @bottom-right {
+        content: counter(page) " / " counter(pages);
+        color: #536781;
+        font: 8pt Arial, sans-serif;
+      }
+    }
+
+    @page :first {
+      margin-top: 0;
+      @top-left { content: none; }
+    }
+
     @media print {
-      body, body.light { background: #fff !important; color: #000 !important; }
-      .topbar, .theme-toggle { display: none !important; }
-      .skill-card, .project-card, .cert-item { border-color: #ccc !important; }
+      body, body.light {
+        --bg: #fff; --bg-soft: #fff; --card: #fff;
+        --text: #192532; --muted: #35485c; --faint: #536781;
+        --accent: #244e82; --accent-soft: transparent; --border: #cbd6e3;
+        --mono: "Segoe UI", Arial, sans-serif;
+        --print-serif: Georgia, "Times New Roman", serif;
+        font: 10pt / 1.33 "Segoe UI", Arial, sans-serif;
+        transition: none;
+      }
+
+      .wrap { max-width: none; padding: 0; }
+      .topbar, footer, .section-num, .contacts svg, .status .dot, .contacts .sep { display: none; }
+      a { text-decoration: underline; text-underline-offset: 2pt; }
+
+      header { padding: 13mm 0 4pt; }
+      header .wrap { display: flex; flex-direction: column; }
+      h1 { order: 0; margin: 0 0 2pt; text-align: center; font: 700 28pt / 1.05 var(--print-serif); }
+      .eyebrow {
+        order: 1;
+        margin: 0 0 6pt;
+        color: var(--faint);
+        text-align: center;
+        font: 500 10pt / 1.25 var(--mono);
+        letter-spacing: .03em;
+        text-transform: none;
+      }
+      .contacts {
+        order: 2;
+        justify-content: center;
+        gap: 1pt 9pt;
+        margin-bottom: 10pt;
+        font-size: 9pt;
+      }
+      .contacts .tg, .contacts .gh { padding: 0; font-size: inherit; }
+      .status { order: 1; width: 100%; justify-content: center; padding: 0; color: var(--faint); font-size: 8.5pt; }
+      .objective { order: 3; max-width: none; margin: 0; font-size: 10pt; }
+      .objective::before, .section-head h2 {
+        color: var(--accent);
+        font: 700 12pt / 1.18 var(--print-serif);
+      }
+      .objective::before {
+        display: block;
+        content: "Профиль";
+        padding-bottom: 2pt;
+        margin-bottom: 3pt;
+        border-bottom: .6pt solid var(--border);
+      }
+
+      section { border: 0; padding: 5pt 0; }
+      .section-head { padding-bottom: 2pt; margin-bottom: 4pt; border-bottom: .6pt solid var(--border); break-after: avoid; }
+      .skill-card, .project-card, .cert-item { border: 0; padding: 0; border-radius: 0; }
+      .skills-grid { grid-template-columns: minmax(0, 1fr); gap: 2pt; }
+      .skill-card { display: grid; grid-template-columns: 35mm minmax(0, 1fr); align-items: baseline; gap: 6pt; }
+      .skill-card h3 { margin: 0; color: var(--text); font-size: 9pt; text-transform: none; }
+      .skill-tags, .project-stack { display: block; }
+      .skill-tags span, .project-stack span { padding: 0; border: 0; border-radius: 0; font-size: 9pt; }
+      .skill-tags span:not(:last-child)::after, .project-stack span:not(:last-child)::after { content: " · "; }
+
+      .job { margin: 0 0 7pt; break-inside: avoid; }
+      .job-head { flex-direction: row; align-items: baseline; margin-bottom: 0; }
+      .job-title, .project-card h3, .edu h3 { font-size: 10.5pt; }
+      .job-date { padding-top: 0; font-size: 9pt; }
+      .job-company { margin: 1pt 0 3pt; color: var(--muted); font: italic 9.5pt / 1.3 var(--mono); }
+      .job ul { padding-left: 12pt; font-size: 10pt; }
+      .job li { margin-bottom: 1pt; }
+      .print-emphasis { color: var(--text); font-weight: 700; }
+
+      #projects { break-before: page; }
+      #projects ~ section { padding-block: 7pt; }
+      .projects-grid { grid-template-columns: minmax(0, 1fr); gap: 7pt; }
+      .project-card, .edu, .cert-item { break-inside: avoid; }
+      .project-card { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 2pt 10pt; }
+      .project-card + .project-card { padding-top: 6pt; border-top: .5pt solid var(--border); }
+      .project-top { display: contents; }
+      .project-card h3 { grid-area: 1 / 1; margin: 0; }
+      .project-top a { grid-area: 1 / 2; align-self: baseline; font-size: 9pt; }
+      .project-type { grid-area: 2 / 1 / 3 / -1; color: var(--faint); font: italic 9pt / 1.25 var(--mono); text-transform: none; }
+      .project-card p, .project-stack { grid-column: 1 / -1; }
+      .project-card p { margin: 0; font-size: 9.7pt; }
+      .project-card .project-role { color: var(--faint); font-size: 9pt; }
+      .project-stack { padding: 0; border: 0; }
+      .project-stack::before { content: "Стек · "; color: var(--faint); font-size: 9pt; font-weight: 600; }
+
+      .edu { grid-template-columns: minmax(0, 1fr) max-content; gap: 0 9pt; padding: 1pt 0; border: 0; }
+      .edu > div:last-child { grid-area: 1 / 1; }
+      .edu-date { grid-area: 1 / 2; }
+      .edu-date, .edu p, .cert-item, .cert-item .year { font-size: 9pt; }
+      .edu h3 { margin-bottom: 0; }
+      .cert-list { gap: 2pt; }
     }
   </style>
 </head>
@@ -265,18 +476,39 @@
         <a href="#projects">Проекты</a>
         <a href="#education">Образование</a>
         <button class="theme-toggle" id="themeToggle" type="button">☀ / ☾</button>
+        <a class="pdf-download" href="./sergey-bendryshev-resume.pdf" download="sergey-bendryshev-resume.pdf">Скачать PDF</a>
       </nav>
     </div>
   </div>
 
   <header id="about">
     <div class="wrap">
-      <p class="eyebrow">Python-инженер · ML / LLM</p>
+      <p class="eyebrow">Python-инженер · прикладной ML и LLM</p>
       <h1>Сергей Бендрышев</h1>
       <p class="objective">
-        Python-инженер, больше двух лет коммерческой разработки. Сейчас SDET в «БУЛАТ», параллельно - ML-задача по аномалиям в логах автотестов.
-        Ранее - backend продуктового каталога «Ростелеком» на FastAPI, RabbitMQ, PostgreSQL. Магистратура ВШЭ по ML. В пет-проектах: anomaly detection, кредитный скоринг, CNN. Собираю RAG-ассистента с гибридным поиском и офлайн-оценкой.
+        В «БУЛАТ» ищу аномалии в логах автотестов без разметки. Для поиска нетипичных успешных прогонов использую время выполнения, полноту вывода и число повторных попыток.
+        Больше двух лет в коммерческой разработке, включая бэкенд каталога «Ростелекома» на FastAPI, RabbitMQ и PostgreSQL. Учусь в магистратуре ВШЭ по машинному обучению.
       </p>
+      <ul class="hero-projects" aria-label="Проекты по ML и LLM">
+        <li>
+          <a href="#anomaly-harbor">AnomalyHarbor</a>
+          <span>Прогноз телеметрии с NHITS и поиск выбросов по Z-score.</span>
+        </li>
+        <li>
+          <a href="#ai-assistant">Marketplace AI Assistant</a>
+          <span>Прототип RAG-ассистента с оценкой извлечения характеристик на размеченных данных.</span>
+        </li>
+      </ul>
+      <dl class="hero-results" aria-label="Результаты коммерческой работы">
+        <div>
+          <dt>Время ответа API · «Ростелеком»</dt>
+          <dd>800 → 280 мс</dd>
+        </div>
+        <div>
+          <dt>Регрессионный прогон · «БУЛАТ»</dt>
+          <dd>4 → 2 часа</dd>
+        </div>
+      </dl>
       <div class="contacts">
         <span class="status"><span class="dot"></span> Открыт к ML-предложениям</span>
         <span class="sep">·</span>
@@ -371,11 +603,11 @@
           <p class="job-company">ООО «БУЛАТ» · Москва (удалённо из Санкт-Петербурга)</p>
           <ul>
             <li>Веду ML-задачу по поиску аномалий в логах автотестов: ищу прогоны с успешным выполнением, но с нетипичным поведением — аномальным временем выполнения, пустым или обрезанным выводом, скачками ретраев. Признаки строю по логам и метрикам, выбросы ищу без разметки.</li>
-            <li>Разработал 200+ автоматизированных тестов на pytest для проверки функциональности устройств под управлением LinkOS: консольные команды, ping, прохождение пакетов, вывод системных утилит и tcpdump.</li>
+            <li>Разработал <span class="print-emphasis">200+ автоматизированных тестов</span> на pytest для проверки функциональности устройств под управлением LinkOS: консольные команды, ping, прохождение пакетов, вывод системных утилит и tcpdump.</li>
             <li>Находил логические ошибки в готовых тест-сценариях до автоматизации: сверял ожидаемые результаты команд и сетевых проверок, экономил команде время на доработку.</li>
             <li>Настроил CI/CD-пайплайны в GitLab CI: автоматический запуск регрессии на каждый merge request, отчёты в Allure, интеграция с системой управления тестами.</li>
-            <li>Сократил время регрессионного прогона с 4 часов до 2 за счёт параметризации, параллелизации и оптимизации набора проверок.</li>
-            <li>Снизил долю нестабильных тестов (flaky) с 30% до 2%: стабилизировал работу с сетевыми проверками и tcpdump-дампами.</li>
+            <li>Сократил время регрессионного прогона <span class="print-emphasis">с 4 часов до 2</span> за счёт параметризации, параллелизации и оптимизации набора проверок.</li>
+            <li>Снизил долю нестабильных тестов (flaky) <span class="print-emphasis">с 30% до 2%</span>: стабилизировал работу с сетевыми проверками и tcpdump-дампами.</li>
           </ul>
         </article>
 
@@ -386,8 +618,8 @@
           </div>
           <p class="job-company">НПФ Беркут (проект «Ростелеком») · Санкт-Петербург</p>
           <ul>
-            <li>Разработал 3 сервиса на FastAPI для управления продуктовым каталогом — от прототипа до прода.</li>
-            <li>Настроил асинхронную обработку через RabbitMQ — время ответа упало с 800 до 280 мс.</li>
+            <li>Разработал <span class="print-emphasis">3 сервиса на FastAPI</span> для управления продуктовым каталогом — от прототипа до прода.</li>
+            <li>Настроил асинхронную обработку через RabbitMQ — время ответа упало <span class="print-emphasis">с 800 до 280 мс</span>.</li>
             <li>Сделал UI на Django вместо ручного редактирования YAML и Swagger — проверка сценария сократилась с 15–20 минут до 5.</li>
             <li>Написал 100+ API-тестов на pytest, подключил их к CI/CD.</li>
             <li>Отрефакторил 8 legacy-модулей с Python 2.7 на 3.11 — инциденты ↓30%, регрессия ↓25%.</li>
@@ -416,7 +648,29 @@
         </div>
         <div class="projects-grid">
 
-          <article class="project-card">
+          <article class="project-card" id="ai-assistant">
+            <div class="project-top">
+              <span class="project-type">Пет-проект · Прототип</span>
+              <a href="https://github.com/BenSerg/AI-assistant" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+            <h3>Marketplace AI Assistant — ассистент поддержки маркетплейса</h3>
+            <p>
+              Собрал агента, который подбирает товары, проверяет статус заказов,
+              отвечает на вопросы по базе знаний и регистрирует обращения к оператору.
+            </p>
+            <p>
+              Реализовал семантический поиск по документам, хранение сессий
+              и извлечение характеристик товаров из описаний в JSON. Настроил автотесты в GitHub Actions.
+            </p>
+            <p class="project-role"><strong>Роль</strong> · Python / LLM Engineer</p>
+            <div class="project-stack">
+              <span>Python</span><span>FastAPI</span><span>OpenAI Responses API</span>
+              <span>RAG</span><span>PostgreSQL / pgvector</span><span>Redis</span>
+              <span>pytest</span><span>GitHub Actions</span>
+            </div>
+          </article>
+
+          <article class="project-card" id="anomaly-harbor">
             <div class="project-top">
               <span class="project-type">Пет-проект · ML / Data-пайплайн</span>
               <a href="https://github.com/BenSerg/AnomalyHarbor" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
